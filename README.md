@@ -34,11 +34,11 @@
 Установи и запусти Docker Desktop или Docker Engine с Docker Compose. Скопируй URL репозитория и подставь его в команду:
 
 ```bash
-git clone "URL_РЕПОЗИТОРИЯ" course_backend
+git clone https://github.com/rinnak/Messenger_aspnet_react.git course_backend
 cd course_backend
 docker compose up --build
 ```
-
+приложение откроется на localhost:8080.
 
 - [Мессенджер](http://localhost:8080/)
 - [Swagger](http://localhost:8080/swagger/index.html)
