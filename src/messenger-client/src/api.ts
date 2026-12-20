@@ -55,6 +55,9 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
     return data as T;
 }
 
-export function getErrorMessage(error: unknown): string{
-    return error instanceof Error ? error.message : "Попробуй ещё раз";
+export function getErrorMessage(error: unknown, fallback = "Попробуй еще раз."): string {
+    if (error instanceof TypeError){
+        return "Не удалось связаться с сервером. Проверьте подключение к интернету.";
+    }
+    return error instanceof Error && error.message.trim() ? error.message : fallback;
 }

@@ -41,8 +41,9 @@ export default function MessageComposer({ messagesUrl, onSent, onSessionExpires,
         } catch (e) {
             if (e instanceof ApiError && e.status === 401) {
                 onSessionExpires();
-            } else {
-                setError(getErrorMessage(error));
+            }
+            else{
+                setError(getErrorMessage(e, "Не удалось отправить сообщение. Попробуйте еще раз."));
             }
         } finally {
             setSending(false);
